@@ -97,3 +97,17 @@ Feature: To view the restful-booker booking details
     Given user has access to endpoint "/ping"
     When user makes a request to check the health of booking service
     Then user should get the response code 201
+
+  @NsogrContract
+  Scenario: NsogrContract
+    Given user has access to endpoint "/booking"
+    When user makes a request to view booking IDs
+    Then user should get the response code 200
+    And user should see all the booking IDs
+
+  @NsogrContractEntry
+  Scenario: NsogrContractEntry
+    Given user has access to endpoint "/booking"
+    When user makes a request to view booking IDs
+    Then user should get the response code 200
+    And user should see all the booking IDs
